@@ -1,0 +1,27 @@
+#top {
+    background-color: rgb(253, 255, 253);
+    text-shadow: 5cm;
+    color: rgb(9, 9, 104);
+    text-underline-position: below;
+    corner-top-left-shape: initial;
+    outline-color: chocolate;
+}
+body{
+    background-color: rgb(165, 242, 134);
+}
+#box{
+    background-color: rgb(97, 182, 228);
+}
+#joy{
+    font-size: medium;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-style: oblique;
+    text-decoration-color: darkgoldenrod;
+}
+#dibba{
+    background-color: rgb(245, 248, 93);
+    outline-color: darkorange;
+}
+#ipt{
+    outline-color: crimson;
+}

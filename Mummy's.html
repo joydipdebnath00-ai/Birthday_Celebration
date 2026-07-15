@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mummy's Restaurant | Home Cooked Love</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #d35400; /* Warm Terracotta */
+            --secondary-color: #f39c12; /* Golden Yellow */
+            --bg-color: #fdfbf7; /* Creamy White */
+            --text-color: #2c3e50; /* Dark Blue-Grey */
+            --light-text: #ecf0f1;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--text-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-family: var(--font-heading);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-reserve {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: background 0.3s;
+        }
+
+        .btn-reserve:hover {
+            background-color: #a04000;
+            color: white;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-hero {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-hero:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 10px 10px 0px var(--secondary-color);
+        }
+
+        /* --- MENU PREVIEW --- */
+        .menu-section {
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--bg-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-details {
+            padding: 1.5rem;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .price {
+            color: var(--primary-color);
+        }
+
+        .description {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials {
+            text-align: center;
+            background-color: var(--bg-color);
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            margin: 1rem auto;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-style: italic;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+
+        .footer-col h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            margin-top: 3rem;
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Hidden by default on mobile */
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                text-align: center;
+            }
+        }
+    </style>
+    Importing Google Fonts
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Mummy's Restaurant</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">Our Story</a>
+                <a href="#menu">Menu</a>
+                <a href="#contact" class="btn-reserve">Book a Table</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Taste the Love</h1>
+            <p>Authentic recipes passed down through generations.</p>
+            <button class="btn-hero" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">View Our Menu</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1556910103-1c02745a30bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Cooking in the kitchen">
+            </div>
+            <div class="about-text">
+                <h2>More Than Just Food</h2>
+                <p>Welcome to Mummy's Restaurant. What started as a small kitchen table in our family home has grown into a place where you are treated like family.</p>
+                <br>
+                <p>We believe that the secret ingredient is always love. We use only the freshest local ingredients, prepared with the traditional methods Mummy taught us. Come sit down, relax, and enjoy a meal that feels like coming home.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section menu-section">
+        <h2 class="section-title">Mummy's Favorites</h2>
+        <div class="menu-grid">
+            <!-- Item 1 -->
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Roast Chicken">
+                <div class="menu-details">
+                    <div class="menu-header">
+                        <span>Grandma's Roast Chicken</span>
+                        <span class="price">$18.00</span>
+                    </div>
+                    <p class="description">Slow-roasted with herbs, served with mashed potatoes and seasonal vegetables.</p>
+                </div>
+            </div>
+            Item 2
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Healthy Bowl">
+                <div class="menu-details">
+                    <div class="menu-header">
+                        <span>Mummy's Garden Bowl</span>
+                        <span class="price">$14.50</span>
+                    </div>
+                    <p class="description">Fresh quinoa, avocado, roasted chickpeas, and our secret lemon-tahini dressing.</p>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pasta">
+                <div class="menu-details">
+                    <div class="menu-header">
+                        <span>Classic Bolognese</span>
+                        <span class="price">$16.00</span>
+                    </div>
+                    <p class="description">Slow-cooked beef ragu served over fresh handmade tagliatelle pasta.</p>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#" style="color: var(--primary-color); font-weight: bold; border-bottom: 2px solid var(--primary-color);">Download Full Menu (PDF)</a>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <h2 class="section-title">What Our Guests Say</h2>
+        <div class="review-card">
+            <p>"This is the closest I've ever come to my grandmother's cooking. The atmosphere is so warm and the food is incredible. A must-visit!"</p>
+            <br>
+            <strong>- Sarah Jenkins</strong>
+        </div>
+        <div class="review-card">
+            <p>"I bring all my out-of-town friends here. The service is like family, and the roast chicken is to die for."</p>
+            <br>
+            <strong>- Mike Ross</strong>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Mummy's Restaurant</h3>
+                <p>Bringing warmth and flavor to your table since 1995.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Visit Us</h3>
+                <p>123 Culinary Avenue</p>
+                <p>Food City, FC 90210</p>
+                <p>(555) 123-4567</p>
+            </div>
+            <div class="footer-col">
+                <h3>Opening Hours</h3>
+                <p>Mon - Fri: 11am - 9pm</p>
+                <p>Sat - Sun: 10am - 10pm</p>
+            </div>

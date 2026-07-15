@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Celebration</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Times New Roman', Times, serif;
+text-align:center;
+background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+overflow:hidden;
+}
+
+.container{
+margin-top:100px;
+}
+
+h1{
+color:#ff2e63;
+font-size:45px;
+}
+
+input{
+padding:10px;
+font-size:18px;
+border-radius:10px;
+border:black;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:25px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+background:#d81b60;
+}
+
+#message{
+font-size:35px;
+color:#fff;
+margin-top:20px;
+display:none;
+}
+
+/* balloons */
+
+.balloon{
+width:60px;
+height:80px;
+border-radius:50%;
+position:absolute;
+bottom:-100px;
+animation:float 10s linear infinite;
+}
+
+.balloon:after{
+content:"";
+width:2px;
+height:50px;
+background:black;
+position:absolute;
+left:30px;
+top:80px;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎂 Birthday Celebration 🎉</h1>
+
+<input id="nameInput" placeholder="Enter Birthday Person Name">
+
+<br>
+
+<button onclick="startCelebration()">Start Celebration</button>
+
+<div id="message"></div>
+
+</div>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+/* balloons creation */
+
+for(let i=0;i<20;i++){
+
+let balloon=document.createElement("div");
+
+balloon.className="balloon";
+
+balloon.style.left=Math.random()*100+"%";
+
+balloon.style.background="hsl("+Math.random()*360+",70%,60%)";
+
+balloon.style.animationDuration=(6+Math.random()*5)+"s";
+
+document.body.appendChild(balloon);
+
+}
+
+/* celebration function */
+
+function startCelebration(){
+
+let name=document.getElementById("nameInput").value;
+
+let msg=document.getElementById("message");
+
+msg.innerHTML="🎉 Happy Birthday "+name+" 🎂";
+
+msg.style.display="block";
+
+document.getElementById("music").play();
+
+startFireworks();
+
+}
+
+/* fireworks effect */
+
+let canvas=document.getElementById("fireworks");
+
+let ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function startFireworks(){
+
+setInterval(()=>{
+
+for(let i=0;i<100;i++){
+
+particles.push({
+
+x:canvas.width/2,
+
+y:canvas.height/2,
+
+dx:(Math.random()-0.5)*6,
+
+dy:(Math.random()-0.5)*6,
+
+life:100
+
+});
+
+}
+
+},1500);
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,i)=>{
+
+p.x+=p.dx;
+
+p.y+=p.dy;
+
+p.life--;
+
+ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+
+ctx.fillRect(p.x,p.y,3,3);
+
+if(p.life<=0)particles.splice(i,1);
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>

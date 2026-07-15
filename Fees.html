@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Fee Structure</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f5f7fa;
+        }
+
+        .fees{
+            width:100%;
+            padding:80px 8%;
+            text-align:center;
+        }
+
+        .fees h1{
+            font-size:42px;
+            color:#0a1f44;
+            margin-bottom:10px;
+        }
+
+        .fees .subtitle{
+            color:gray;
+            margin-bottom:50px;
+            font-size:18px;
+        }
+
+        .fees-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .fee-card{
+            background:white;
+            border-radius:20px;
+            padding:35px 25px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.08);
+            position:relative;
+            transition:0.4s;
+        }
+
+        .fee-card:hover{
+            transform:translateY(-12px);
+        }
+
+        .badge{
+            position:absolute;
+            top:15px;
+            right:15px;
+            background:#ff9800;
+            color:white;
+            font-size:12px;
+            padding:7px 12px;
+            border-radius:20px;
+        }
+
+        .fee-card h2{
+            color:#0a1f44;
+            margin-top:25px;
+            margin-bottom:20px;
+            font-size:26px;
+        }
+
+        .price{
+            color:#ff9800;
+            font-size:32px;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        .details{
+            color:#555;
+            line-height:1.8;
+            font-size:16px;
+        }
+
+        .fee-card button{
+            margin-top:25px;
+            background:#0a1f44;
+            color:white;
+            border:none;
+            padding:12px 28px;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .fee-card button:hover{
+            background:#ff9800;
+        }
+
+    </style>
+</head>
+<body>
+
+    <section class="fees">
+
+        <h1>Fee Structure</h1>
+        <p class="subtitle">
+            Explore our academic programs and fee details
+        </p>
+
+        <div class="fees-container">
+
+
+            <div class="fee-card">
+
+                <span class="badge">
+                    Scholarship Available
+                </span>
+
+                <h2>B.Tech CSE (AI/ML)</h2>
+
+                <div class="price">
+                    ₹55,000 / Year
+                </div>
+
+                <div class="details">
+                    Duration: 4 Years <br>
+                     <br>
+                    Registration: ₹5,000 <br>
+                    Exam Fee Included: ₹500
+                </div>
+
+                <button>
+                    Apply Now
+                </button>
+
+            </div>
+
+
+
+            <div class="fee-card">
+
+                <span class="badge">
+                    20% Scholarship
+                </span>
+
+                <h2>BCA</h2>
+
+                <div class="price">
+                    ₹30,000 / Year
+                </div>
+
+                <div class="details">
+                    Duration: 3 Years <br>
+                     <br>
+                    Registration: ₹5,000 <br>
+                    Exam Fee Included: ₹500
+                </div>
+
+                <button>
+                    Apply Now
+                </button>
+
+            </div>
+
+
+
+            <div class="fee-card">
+
+                <span class="badge">
+                    Merit Based
+                </span>
+
+                <h2>BBA</h2>
+
+                <div class="price">
+                    ₹28,000 / Year
+                </div>
+
+                <div class="details">
+                    Duration: 3 Years <br>
+                     <br>
+                    Registration: ₹5,000 <br>
+                    Exam Fee Included: ₹500
+                </div>
+
+                <button>
+                    Apply Now
+                </button>
+
+            </div>
+
+
+
+            <div class="fee-card">
+
+                <span class="badge">
+                    Limited Seats
+                </span>
+
+                <h2>MBA</h2>
+
+                <div class="price">
+                    ₹1,20,000 / Year
+                </div>
+
+                <div class="details">
+                    Duration: 2 Years <br>
+                     <br>
+                    Registration: ₹8,000 <br>
+                    Exam Fee Included: ₹500
+                </div>
+
+                <button>
+                    Apply Now
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+</body>
+</html>
